@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Media interaktif Hemodinamika: peredaran darah kecil & besar terintegrasi Asas Kontinuitas." />
+  <meta name="theme-color" content="#eef7ff" />
+  <title>Hemodinamika — Peredaran Darah & Asas Kontinuitas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg: #eef7ff;
+      --bg-2: #dff0ff;
+      --surface: rgba(255, 255, 255, 0.93);
+      --surface-2: rgba(248, 252, 255, 0.86);
+      --surface-3: rgba(235, 246, 255, 0.9);
+      --text: #14213d;
+      --muted: #54637e;
+      --line: #cfe2f2;
+      --shadow: 0 20px 45px -22px rgba(23, 60, 110, 0.4);
+      --red: #ff4d6d;
+      --blue: #4d7cff;
+      --teal: #00b894;
+      --amber: #f6b93b;
+      --purple: #7c5cff;
+      --glow: none;
+    }
+
+    body.dark-mode {
+      --bg: #070b1c;
+      --bg-2: #0c1430;
+      --surface: rgba(17, 24, 48, 0.93);
+      --surface-2: rgba(24, 33, 64, 0.88);
+      --surface-3: rgba(13, 21, 45, 0.9);
+      --text: #eef4ff;
+      --muted: #a0b0d0;
+      --line: #283760;
+      --shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.7);
+      --red: #ff5e7e;
+      --blue: #7c9bff;
+      --teal: #2ee6b8;
+      --amber: #ffd166;
+      --purple: #a08bff;
+      --glow: 0 0 22px rgba(102, 252, 241, 0.12);
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 8% 0%, rgba(255, 77, 109, 0.16), transparent 60%),
+        radial-gradient(900px 620px at 96% 8%, rgba(77, 124, 255, 0.18), transparent 62%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 104px;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    body.dark-mode {
+      background:
+        radial-gradient(900px 520px at 8% 0%, rgba(255, 94, 126, 0.12), transparent 60%),
+        radial-gradient(900px 620px at 96% 8%, rgba(76, 104, 255, 0.2), transparent 62%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+    }
+
+    h1, h2, h3, .font-fredoka { font-family: 'Fredoka', sans-serif; }
+
+    .muted { color: var(--muted); }
+
+    .gradient-title {
+      background: linear-gradient(92deg, #ff4d6d 0%, #7c5cff 52%, #00b894 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.55));
+    }
+    body.dark-mode .gradient-title {
+      background: linear-gradient(92deg, #ff8fa3 0%, #b6a6ff 52%, #4ff0c8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 16px rgba(124, 92, 255, 0.35));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow), var(--glow);
+      backdrop-filter: blur(10px);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card-soft {
+      background: var(--surface-2);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .icon-bubble {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--line);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+    .icon-btn:hover { transform: translateY(-2px) scale(1.02); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .chip-red { background: rgba(255, 77, 109, 0.14); color: #e11d48; }
+    .chip-teal { background: rgba(0, 184, 148, 0.14); color: #047857; }
+    .chip-blue { background: rgba(77, 124, 255, 0.14); color: #2f5bea; }
+    .chip-amber { background: rgba(246, 185, 59, 0.16); color: #b45309; }
+    .chip-purple { background: rgba(124, 92, 255, 0.14); color: #5b3ff0; }
+    body.dark-mode .chip-red { color: #ff9bb0; }
+    body.dark-mode .chip-teal { color: #5ff0cd; }
+    body.dark-mode .chip-blue { color: #a9bdff; }
+    body.dark-mode .chip-amber { color: #ffd166; }
+    body.dark-mode .chip-purple { color: #c1b3ff; }
+
+    .mini-stat {
+      padding: 0.6rem 0.4rem;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      text-align: center;
+      line-height: 1.15;
+    }
+    .mini-stat b { display: block; font-size: 1rem; }
+
+    .flow-tag {
+      padding: 0.6rem 0.75rem;
+      border-radius: 14px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      line-height: 1.3;
+      border: 2px solid transparent;
+    }
+    .flow-tag.amber { background: rgba(246, 185, 59, 0.14); border-color: rgba(246, 185, 59, 0.45); color: #a16207; }
+    .flow-tag.rose { background: rgba(255, 77, 109, 0.12); border-color: rgba(255, 77, 109, 0.4); color: #be123c; }
+    .flow-tag.slate { background: rgba(100, 116, 139, 0.12); border-color: rgba(100, 116, 139, 0.32); color: var(--muted); }
+    body.dark-mode .flow-tag.amber { color: #ffd166; }
+    body.dark-mode .flow-tag.rose { color: #ff9bb0; }
+
+    .continuity-scene {
+      background: linear-gradient(180deg, rgba(255, 241, 242, 0.95), rgba(255, 228, 230, 0.7));
+      border: 2px solid rgba(255, 77, 109, 0.18);
+      border-radius: 20px;
+    }
+    body.dark-mode .continuity-scene {
+      background: linear-gradient(180deg, rgba(45, 18, 30, 0.78), rgba(20, 12, 30, 0.92));
+      border-color: rgba(255, 94, 126, 0.26);
+    }
+
+    .map-scene {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(2, 132, 199, 0.1), transparent 55%),
+        radial-gradient(circle at 50% 88%, rgba(255, 77, 109, 0.08), transparent 55%),
+        var(--surface-2);
+      border: 2px solid var(--line);
+      border-radius: 22px;
+    }
+
+    /* Animasi */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.09); }
+      28% { transform: scale(0.985); }
+      42% { transform: scale(1.06); }
+      56% { transform: scale(1); }
+    }
+    .heart-beat { animation: heartbeat 1.6s infinite ease-in-out; transform-origin: center; }
+    .heart-beat:active { transform: scale(0.94); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    .float-icon { animation: floatSlow 4.2s infinite ease-in-out; }
+
+    @keyframes popFade {
+      0% { opacity: 0; transform: scale(0.5) translateY(8px); }
+      32% { opacity: 1; transform: scale(1.12) translateY(-4px); }
+      100% { opacity: 0; transform: scale(1) translateY(-22px); }
+    }
+    .pump-bubble { animation: popFade 0.9s forwards ease-out; }
+
+    @keyframes dashMove { to { stroke-dashoffset: -56; } }
+    .flow-line { stroke-dasharray: 14 14; animation: dashMove 1.25s linear infinite; }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+    .breathe { animation: breathe 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    @keyframes wuuush {
+      0%, 100% { opacity: 0.45; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(3px); }
+    }
+    .wuuush { animation: wuuush 1.1s ease-in-out infinite; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel:not(.hidden) { animation: fadeUp 0.35s ease both; }
+
+    /* Navigasi bawah */
+    .nav-shell {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      padding: 0.45rem;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .nav-btn:hover { transform: translateY(-3px); }
+    .nav-btn:active { transform: translateY(0) scale(0.98); }
+    .nav-btn.active { color: #fff; border-color: transparent; }
+    #nav-petualangan.active { background: linear-gradient(135deg, #ff6b81, #ee5253); box-shadow: 0 12px 26px -10px rgba(238, 82, 83, 0.8); }
+    #nav-peta.active { background: linear-gradient(135deg, #12c2e9, #0a9dbb); box-shadow: 0 12px 26px -10px rgba(10, 157, 187, 0.75); }
+    #nav-eksperimen.active { background: linear-gradient(135deg, #7c5cff, #4d7cff); box-shadow: 0 12px 26px -10px rgba(92, 84, 245, 0.8); }
+    #nav-kuis.active { background: linear-gradient(135deg, #f6b93b, #f0932b); color: #221a05; box-shadow: 0 12px 26px -10px rgba(240, 147, 43, 0.8); }
+
+    /* Peta SVG */
+    .organ-node { cursor: pointer; transition: filter 0.2s ease; }
+    .organ-node:hover { filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.95)); }
+    .organ-active { filter: drop-shadow(0 0 9px rgba(250, 204, 21, 1)); }
+
+    /* Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    body.dark-mode input[type="range"] { background: #2e3b66; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #fff;
+      cursor: pointer;
+    }
+
+    .formula-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.9rem;
+      padding: 0.7rem 1rem;
+      border-radius: 18px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    .formula-strip b { font-weight: 700; }
+
+    .stat-pill {
+      padding: 0.55rem 0.7rem;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      text-align: center;
+    }
+    .stat-pill small { display: block; font-size: 0.65rem; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; }
+    .stat-pill b { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; }
+
+    /* Kuis */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .quiz-option:hover:not(:disabled) { transform: translateY(-1px) scale(1.005); border-color: rgba(124, 92, 255, 0.6); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(100, 116, 139, 0.16);
+      color: var(--text);
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .score-ring {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 1.1rem 2.4rem;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #ff4d6d, #f6b93b);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      box-shadow: 0 18px 36px -14px rgba(238, 82, 83, 0.65);
+    }
+    .score-ring small { font-size: 1.1rem; opacity: 0.9; }
+
+    :focus-visible { outline: 3px solid #7c5cff; outline-offset: 2px; }
+
+    @media (max-width: 639px) {
+      .nav-btn { padding: 0.65rem 0.7rem; font-size: 0.82rem; }
+      .formula-strip { font-size: 0.74rem; gap: 0.3rem 0.6rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart-beat, .float-icon, .flow-line, .breathe, .wuuush, .tab-panel:not(.hidden) { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <header class="w-full max-w-6xl mx-auto px-4 pt-5 pb-4">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="icon-bubble float-icon" title="Jantung Ceria">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true">
+            <path d="M12 20s-7-4.35-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.65 12 20 12 20Z" fill="#ff4d6d" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="10" cy="11" r="0.8" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="hidden sm:flex icon-bubble float-icon" style="animation-delay: 1.1s;" title="Tetesan Darah">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true">
+            <path d="M12 3c3.2 4.1 6 7.1 6 10.2A6 6 0 0 1 6 13.2C6 10.1 8.8 7.1 12 3Z" fill="#4d7cff" stroke="#1e40af" stroke-width="1.6"/>
+            <circle cx="10" cy="13" r="1.6" fill="#dbeafe" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="hidden md:flex icon-bubble float-icon" style="animation-delay: 1.9s;" title="Paru-paru Sehat">
+          <span class="text-xl" aria-hidden="true">🫁</span>
+        </div>
+      </div>
+
+      <div class="text-center flex-1 min-w-0 px-1">
+        <h1 class="font-fredoka gradient-title font-bold tracking-wide leading-none text-[1.85rem] sm:text-4xl md:text-5xl">
+          HEMODINAMIKA
+        </h1>
+        <p class="mt-1 text-[10px] sm:text-xs md:text-sm font-extrabold uppercase tracking-[0.12em] muted">
+          Peredaran Darah Kecil &amp; Besar • Asas Kontinuitas
+        </p>
+      </div>
+
+      <button id="themeToggle" onclick="toggleTheme()" class="icon-btn" aria-label="Ganti mode terang atau gelap">
+        <span id="themeIcon" class="text-lg">🌙</span>
+        <span id="themeLabel" class="hidden sm:inline">Gelap</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-6xl mx-auto px-4 pb-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1 : PETUALANGAN                                       -->
+    <!-- ========================================================= -->
+    <section id="tab-petualangan" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- KARTU JANTUNG -->
+        <div class="lg:col-span-5 card p-5 sm:p-6 flex flex-col items-center justify-between text-center relative overflow-hidden">
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="chip chip-red">Klik jantungnya!</span>
+            <span class="text-xs font-extrabold muted">Detak: <b id="beatCount" class="text-rose-500">0</b>×</span>
+          </div>
+
+          <div id="pumpFeedback" class="h-9 mt-1 flex items-center justify-center" aria-live="polite"></div>
+
+          <div onclick="pumpHeart()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pumpHeart();}" role="button" tabindex="0" class="heart-beat my-1 select-none cursor-pointer rounded-full" title="Klik aku untuk memompa!" aria-label="Pompa jantung">
+            <svg viewBox="0 0 260 250" class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-xl" aria-hidden="true">
+              <path d="M105 68 V35 C105 22 135 22 135 35 V65" fill="#ff4d6d" stroke="#2f3542" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M138 68 V42 C138 30 165 30 165 42 V72" fill="#4d7cff" stroke="#2f3542" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M85 80 L65 65 C58 60 66 48 75 54 L96 70" fill="#4d7cff" stroke="#2f3542" stroke-width="5" stroke-linejoin="round"/>
+
+              <path d="M62 135 Q35 125 32 105" fill="none" stroke="#2f3542" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="32" cy="103" r="7" fill="#ff8fa3" stroke="#2f3542" stroke-width="4"/>
+              <path d="M198 135 Q225 120 228 98" fill="none" stroke="#2f3542" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="228" cy="96" r="7" fill="#ff8fa3" stroke="#2f3542" stroke-width="4"/>
+
+              <path d="M110 205 V228 H96" fill="none" stroke="#2f3542" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M150 205 V228 H166" fill="none" stroke="#2f3542" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <path d="M130 212 C130 212 52 165 52 108 C52 75 80 58 106 68 C118 73 126 82 130 90 C134 82 142 73 154 68 C180 58 208 75 208 108 C208 165 130 212 130 212 Z" fill="#ff4d6d" stroke="#2f3542" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M74 96 C74 82 86 75 96 78" fill="none" stroke="#ffb3c1" stroke-width="5" stroke-linecap="round"/>
+
+              <circle cx="105" cy="122" r="14" fill="#2f3542"/>
+              <circle cx="101" cy="117" r="5" fill="#ffffff"/>
+              <circle cx="110" cy="126" r="2.5" fill="#ffffff"/>
+              <circle cx="155" cy="122" r="14" fill="#2f3542"/>
+              <circle cx="151" cy="117" r="5" fill="#ffffff"/>
+              <circle cx="160" cy="126" r="2.5" fill="#ffffff"/>
+
+              <ellipse cx="86" cy="138" rx="9" ry="5" fill="#ff8fa3" opacity="0.85"/>
+              <ellipse cx="174" cy="138" rx="9" ry="5" fill="#ff8fa3" opacity="0.85"/>
+
+              <path d="M118 142 Q130 158 142 142 Z" fill="#800f2f" stroke="#2f3542" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M123 148 Q130 154 137 148" fill="#ff758f"/>
+
+              <path d="M88 92 C88 155 172 155 172 92" fill="none" stroke="#57606f" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="96" cy="154" r="11" fill="#ced6e0" stroke="#2f3542" stroke-width="4"/>
+              <circle cx="96" cy="154" r="4" fill="#747d8c"/>
+            </svg>
+          </div>
+
+          <h2 class="font-fredoka text-xl text-rose-500 mt-1">Halo, aku Kapten Jantung!</h2>
+          <p class="text-sm mt-1.5 leading-relaxed muted max-w-xs">
+            Aku punya <b>4 ruang</b> yang bekerja tanpa henti menggerakkan <b>Peredaran Darah Kecil</b> (ke paru-paru) dan <b>Peredaran Darah Besar</b> (ke seluruh tubuh).
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 w-full mt-4">
+            <div class="mini-stat"><b class="text-rose-500">4</b><span class="text-[11px] font-bold muted">Ruang Jantung</span></div>
+            <div class="mini-stat"><b class="text-sky-500">2</b><span class="text-[11px] font-bold muted">Rute Peredaran</span></div>
+          </div>
+
+          <button onclick="switchTab('peta')" class="mt-4 w-full font-fredoka font-semibold px-4 py-2.5 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 text-white text-sm shadow-lg hover:scale-[1.02] transition-transform cursor-pointer">
+            🗺️ Jelajahi Peta Peredaran Darah →
+          </button>
+        </div>
+
+        <!-- KOLOM KANAN -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+
+          <!-- VISUALISASI ANIMASI ASAS KONTINUITAS -->
+          <div class="card p-4 sm:p-5 relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div>
+                <span class="chip chip-amber">✨ Visual Asas Kontinuitas</span>
+                <p class="text-[11px] sm:text-xs muted mt-1 font-bold">Perhatikan sel darah merah: santai di area lebar, ngebut di area sempit!</p>
+              </div>
+              <span class="font-fredoka text-xs sm:text-sm px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-inner border border-slate-700">
+                A₁ · v₁ = A₂ · v₂
+              </span>
+            </div>
+
+            <div class="continuity-scene p-2 sm:p-3">
+              <svg id="continuitySvg" viewBox="0 0 640 200" class="w-full h-auto select-none" role="img" aria-label="Animasi sel darah merah mengalir dari pembuluh lebar ke pembuluh sempit. Kecepatan meningkat saat penampang menyempit.">
+                <defs>
+                  <linearGradient id="lumenGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ef4444"/>
+                    <stop offset="48%" stop-color="#dc2626"/>
+                    <stop offset="100%" stop-color="#b91c1c"/>
+                  </linearGradient>
+                  <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+                  </marker>
+                </defs>
+
+                <!-- Dinding & rongga pembuluh -->
+                <path d="M 10 52 L 250 52 C 312 52, 330 72, 392 72 L 630 72 L 630 128 L 392 128 C 330 128, 312 148, 250 148 L 10 148 Z"
+                      fill="#7f1d1d" stroke="#450a0a" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M 10 60 L 250 60 C 310 60, 328 78, 392 78 L 630 78 L 630 122 L 392 122 C 328 122, 310 140, 250 140 L 10 140 Z"
+                      fill="url(#lumenGrad)"/>
+                <path d="M 18 68 L 248 68 C 304 68, 322 85, 390 85" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- Label area -->
+                <g>
+                  <rect x="14" y="2" width="208" height="44" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+                  <text x="26" y="21" fill="#9a3412" font-family="Fredoka, sans-serif" font-size="13" font-weight="bold">AREA LEBAR (A₁)</text>
+                  <text x="26" y="38" fill="#b45309" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">aliran santai (v₁ lambat) 🐢</text>
+                </g>
+                <g>
+                  <rect x="418" y="2" width="208" height="44" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+                  <text x="430" y="21" fill="#9f1239" font-family="Fredoka, sans-serif" font-size="13" font-weight="bold">AREA SEMPIT (A₂)</text>
+                  <text x="430" y="38" fill="#be123c" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800">ngebut! (v₂ cepat) 🚀</text>
+                </g>
+
+                <!-- Sel darah kartun digerakkan oleh JavaScript -->
+                <g id="continuityCells"></g>
+
+                <!-- Arah aliran -->
+                <line x1="40" y1="176" x2="588" y2="176" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrowHead)"/>
+                <text x="320" y="194" text-anchor="middle" fill="#64748b" font-family="Nunito, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1">ARAH ALIRAN DARAH</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+              <div class="flow-tag amber col-span-1">A₁ besar → v₁ lambat</div>
+              <div class="flow-tag rose col-span-1">A₂ kecil → v₂ cepat</div>
+              <div class="flow-tag slate col-span-2 sm:col-span-1">Debit Q tetap sama</div>
+            </div>
+          </div>
+
+          <!-- CERITA BERGULIR -->
+          <div class="card p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="storyBadge" class="chip chip-teal">BAB 1 DARI 3: BIOLOGI &amp; FISIKA</span>
+              <div class="flex gap-1.5" aria-hidden="true">
+                <button onclick="setStoryStep(0)" class="story-dot w-6 h-3 rounded-full bg-teal-500 transition-all cursor-pointer" aria-label="Bab 1"></button>
+                <button onclick="setStoryStep(1)" class="story-dot w-3 h-3 rounded-full bg-slate-300 transition-all cursor-pointer" aria-label="Bab 2"></button>
+                <button onclick="setStoryStep(2)" class="story-dot w-3 h-3 rounded-full bg-slate-300 transition-all cursor-pointer" aria-label="Bab 3"></button>
+              </div>
+            </div>
+
+            <h3 id="storyTitle" class="font-fredoka text-lg sm:text-xl mb-2">1. Dari Jalan Raya Aorta Menuju Gang Sempit Kapiler</h3>
+            <p id="storyText" class="text-sm leading-relaxed muted min-h-[84px] sm:min-h-[72px]"></p>
+
+            <div class="flex items-center justify-between pt-3 mt-2 border-t" style="border-color: var(--line);">
+              <button onclick="prevStory()" class="px-4 py-1.5 rounded-xl font-bold text-sm border hover:opacity-80 transition cursor-pointer" style="border-color: var(--line); color: var(--text);">← Sebelumnya</button>
+              <button onclick="nextStory()" id="nextStoryBtn" class="font-fredoka font-semibold px-5 py-2 rounded-xl text-sm bg-teal-500 text-white hover:bg-teal-600 transition shadow cursor-pointer">Lanjut Cerita →</button>
+            </div>
+          </div>
+
+          <!-- CATATAN FISIKA -->
+          <div class="card p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+            <div class="flex-shrink-0 float-icon" aria-hidden="true">
+              <svg viewBox="0 0 90 90" class="w-20 h-20">
+                <circle cx="45" cy="45" r="42" fill="#dbeafe"/>
+                <path d="M22 86 C22 66 68 66 68 86 Z" fill="#ffffff" stroke="#2f3542" stroke-width="3"/>
+                <path d="M45 68 L41 78 L45 84 L49 78 Z" fill="#ff4d6d"/>
+                <circle cx="45" cy="38" r="20" fill="#ffdfc4" stroke="#2f3542" stroke-width="3"/>
+                <path d="M25 36 C25 16 65 16 65 36 C61 25 50 24 45 28 C40 24 29 26 25 36 Z" fill="#6f4e37" stroke="#2f3542" stroke-width="2.5"/>
+                <circle cx="38" cy="39" r="2" fill="#2f3542"/>
+                <circle cx="52" cy="39" r="2" fill="#2f3542"/>
+                <path d="M41 47 Q45 51 49 47" fill="none" stroke="#2f3542" stroke-width="2" stroke-linecap="round"/>
+                <path d="M30 62 C34 76 56 76 60 62" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="30" cy="62" r="4" fill="#ced6e0" stroke="#2f3542" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="text-center sm:text-left">
+              <h4 class="font-fredoka text-base sm:text-lg text-amber-500">Catatan Fisika Dokter Cilik</h4>
+              <p class="text-xs sm:text-sm leading-relaxed muted mt-1">
+                <b>Debit (Q)</b> adalah volume darah yang mengalir tiap detik. Darah dianggap tak termampatkan, sehingga <b class="text-amber-500">A₁ · v₁ = A₂ · v₂</b>. Semakin kecil luas penampang (<b>A</b>), semakin cepat aliran darahnya (<b>v</b>)!
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2 : PETA PEREDARAN DARAH                              -->
+    <!-- ========================================================= -->
+    <section id="tab-peta" class="tab-panel hidden">
+      <div class="card p-4 sm:p-6">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-fredoka text-xl sm:text-2xl text-teal-500">🗺️ Peta Peredaran Darah Ganda</h2>
+            <p class="text-xs sm:text-sm muted mt-0.5">Pilih jalur untuk menyorot alurnya, atau <b>klik organ</b> pada diagram untuk mempelajari perannya.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="filter-all" onclick="setCirculationFilter('all')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-teal-500 text-white shadow cursor-pointer transition">🔄 Semua</button>
+            <button id="filter-kecil" onclick="setCirculationFilter('kecil')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer transition" style="border-color: var(--line); color: var(--text);">🫁 Kecil</button>
+            <button id="filter-besar" onclick="setCirculationFilter('besar')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer transition" style="border-color: var(--line); color: var(--text);">🏃 Besar</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- DIAGRAM -->
+          <div class="lg:col-span-6">
+            <div class="flex flex-wrap justify-center gap-3 text-[11px] font-extrabold mb-2">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full inline-block border border-white" style="background:#ff4d6d;"></span> Kaya O₂ (merah)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full inline-block border border-white" style="background:#4d7cff;"></span> Kaya CO₂ (biru)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full inline-block border" style="background:#ffe066; border-color:#b45309;"></span> Sel darah</span>
+            </div>
+
+            <div class="map-scene p-2 sm:p-3">
+              <svg viewBox="0 0 460 440" class="w-full max-w-[460px] h-auto select-none mx-auto" role="img" aria-label="Diagram peredaran darah kecil dan besar manusia">
+                <defs>
+                  <linearGradient id="capGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#ff4d6d"/>
+                    <stop offset="50%" stop-color="#a55eea"/>
+                    <stop offset="100%" stop-color="#4d7cff"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- JALUR KECIL -->
+                <g id="svg-jalur-kecil" class="transition-opacity duration-300">
+                  <path d="M 205 215 C 160 190, 115 150, 155 95" fill="none" stroke="#4d7cff" stroke-width="11" stroke-linecap="round" opacity="0.3"/>
+                  <path d="M 205 215 C 160 190, 115 150, 155 95" fill="none" stroke="#6b8cff" stroke-width="5" stroke-linecap="round" class="flow-line"/>
+
+                  <path d="M 305 95 C 345 150, 300 185, 258 198" fill="none" stroke="#ff4d6d" stroke-width="11" stroke-linecap="round" opacity="0.3"/>
+                  <path d="M 305 95 C 345 150, 300 185, 258 198" fill="none" stroke="#ff8fa3" stroke-width="5" stroke-linecap="round" class="flow-line"/>
+
+                  <g>
+                    <animateMotion dur="4.2s" repeatCount="indefinite" begin="-0.8s" path="M 205 215 C 160 190, 115 150, 155 95"/>
+                    <circle r="5" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                    <circle cx="1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                  </g>
+                  <g>
+                    <animateMotion dur="4.2s" repeatCount="indefinite" begin="-2.9s" path="M 205 215 C 160 190, 115 150, 155 95"/>
+                    <circle r="4.4" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                    <circle cx="1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                  </g>
+                  <g>
+                    <animateMotion dur="4.6s" repeatCount="indefinite" begin="-1.6s" path="M 305 95 C 345 150, 300 185, 258 198"/>
+                    <circle r="5" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                    <circle cx="1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                  </g>
+                  <g>
+                    <animateMotion dur="4.6s" repeatCount="indefinite" begin="-3.7s" path="M 305 95 C 345 150, 300 185, 258 198"/>
+                    <circle r="4.4" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                    <circle cx="1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                  </g>
+
+                  <rect x="65" y="138" width="102" height="22" rx="6" fill="#1e293b" opacity="0.9"/>
+                  <text x="116" y="153" text-anchor="middle" fill="#8fb0ff" font-family="Nunito, sans-serif" font-size="10" font-weight="bold">Arteri Pulmonalis</text>
+                  <rect x="295" y="138" width="98" height="22" rx="6" fill="#1e293b" opacity="0.9"/>
+                  <text x="344" y="153" text-anchor="middle" fill="#ff9bb0" font-family="Nunito, sans-serif" font-size="10" font-weight="bold">Vena Pulmonalis</text>
+                </g>
+
+                <!-- JALUR BESAR -->
+                <g id="svg-jalur-besar" class="transition-opacity duration-300">
+                  <path d="M 255 225 C 335 235, 355 315, 295 365" fill="none" stroke="#ff4d6d" stroke-width="12" stroke-linecap="round" opacity="0.3"/>
+                  <path d="M 255 225 C 335 235, 355 315, 295 365" fill="none" stroke="#ff8fa3" stroke-width="5.5" stroke-linecap="round" class="flow-line"/>
+
+                  <path d="M 165 365 C 105 315, 125 230, 202 198" fill="none" stroke="#4d7cff" stroke-width="12" stroke-linecap="round" opacity="0.3"/>
+                  <path d="M 165 365 C 105 315, 125 230, 202 198" fill="none" stroke="#6b8cff" stroke-width="5.5" stroke-linecap="round" class="flow-line"/>
+
+                  <g>
+                    <animateMotion dur="4.8s" repeatCount="indefinite" begin="-0.7s" path="M 255 225 C 335 235, 355 315, 295 365"/>
+                    <circle r="5" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                    <circle cx="1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                  </g>
+                  <g>
+                    <animateMotion dur="4.8s" repeatCount="indefinite" begin="-3.1s" path="M 255 225 C 335 235, 355 315, 295 365"/>
+                    <circle r="4.4" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                    <circle cx="1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                  </g>
+                  <g>
+                    <animateMotion dur="5s" repeatCount="indefinite" begin="-1.5s" path="M 165 365 C 105 315, 125 230, 202 198"/>
+                    <circle r="5" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                    <circle cx="1.4" cy="-0.8" r="0.85" fill="#1e293b"/>
+                  </g>
+                  <g>
+                    <animateMotion dur="5s" repeatCount="indefinite" begin="-4s" path="M 165 365 C 105 315, 125 230, 202 198"/>
+                    <circle r="4.4" fill="#ffe066" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <circle cx="-1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                    <circle cx="1.2" cy="-0.7" r="0.75" fill="#1e293b"/>
+                  </g>
+
+                  <rect x="300" y="275" width="99" height="22" rx="6" fill="#1e293b" opacity="0.9"/>
+                  <text x="349" y="290" text-anchor="middle" fill="#ff9bb0" font-family="Nunito, sans-serif" font-size="10" font-weight="bold">Aorta &amp; Arteri</text>
+                  <rect x="68" y="275" width="88" height="22" rx="6" fill="#1e293b" opacity="0.9"/>
+                  <text x="112" y="290" text-anchor="middle" fill="#8fb0ff" font-family="Nunito, sans-serif" font-size="10" font-weight="bold">Vena Kava</text>
+                </g>
+
+                <!-- PARU-PARU -->
+                <g class="organ-node" data-organ="paru" onclick="selectOrgan('paru')" transform="translate(230, 68)">
+                  <g class="breathe">
+                    <rect x="-7" y="-44" width="14" height="26" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+                    <path d="M -8 -22 C -45 -25, -72 10, -64 42 C -58 55, -15 50, -8 38 Z" fill="#fda4af" stroke="#881337" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M 8 -22 C 45 -25, 72 10, 64 42 C 58 55, 15 50, 8 38 Z" fill="#fda4af" stroke="#881337" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="-36" cy="14" r="3" fill="#1e293b"/>
+                    <circle cx="36" cy="14" r="3" fill="#1e293b"/>
+                    <path d="M -6 22 Q 0 28 6 22" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                  </g>
+                  <rect x="-56" y="-58" width="112" height="20" rx="10" fill="#f43f5e"/>
+                  <text x="0" y="-44" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="11" font-weight="bold">🫁 PARU-PARU</text>
+                </g>
+
+                <!-- JANTUNG 4 RUANG -->
+                <g transform="translate(230, 215)">
+                  <rect x="-54" y="-42" width="108" height="84" rx="22" fill="#1e293b" stroke="#f8fafc" stroke-width="3"/>
+
+                  <g class="organ-node" data-organ="serambi-kanan" onclick="selectOrgan('serambi-kanan')">
+                    <path d="M -48 -6 V -22 C -48 -32, -38 -36, -26 -36 H -3 V -4 H -48 Z" fill="#4d7cff" stroke="#ffffff" stroke-width="2"/>
+                    <text x="-25" y="-21" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Serambi</text>
+                    <text x="-25" y="-11" text-anchor="middle" fill="#dfe4ea" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Kanan</text>
+                  </g>
+
+                  <g class="organ-node" data-organ="bilik-kanan" onclick="selectOrgan('bilik-kanan')">
+                    <path d="M -48 2 H -3 V 36 H -26 C -38 36, -48 30, -48 18 Z" fill="#2f3542" stroke="#8fb0ff" stroke-width="2"/>
+                    <path d="M -46 3 H -5 V 34 H -26 C -36 34, -46 28, -46 18 Z" fill="#4d7cff"/>
+                    <text x="-25" y="17" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Bilik</text>
+                    <text x="-25" y="27" text-anchor="middle" fill="#dfe4ea" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Kanan</text>
+                  </g>
+
+                  <g class="organ-node" data-organ="serambi-kiri" onclick="selectOrgan('serambi-kiri')">
+                    <path d="M 3 -36 H 26 C 38 -36, 48 -32, 48 -22 V -4 H 3 Z" fill="#ff4d6d" stroke="#ffffff" stroke-width="2"/>
+                    <text x="25" y="-21" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Serambi</text>
+                    <text x="25" y="-11" text-anchor="middle" fill="#ffeaa7" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Kiri</text>
+                  </g>
+
+                  <g class="organ-node" data-organ="bilik-kiri" onclick="selectOrgan('bilik-kiri')">
+                    <path d="M 3 2 H 48 V 18 C 48 30, 38 36, 26 36 H 3 Z" fill="#ff8fa3" stroke="#ffffff" stroke-width="2"/>
+                    <text x="25" y="17" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Bilik</text>
+                    <text x="25" y="27" text-anchor="middle" fill="#ffeaa7" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800">Kiri</text>
+                  </g>
+
+                  <rect x="-42" y="-56" width="84" height="18" rx="9" fill="#facc15"/>
+                  <text x="0" y="-43.5" text-anchor="middle" fill="#1e293b" font-family="Fredoka, sans-serif" font-size="10" font-weight="bold">❤️ JANTUNG</text>
+                </g>
+
+                <!-- KAPILER -->
+                <g class="organ-node" data-organ="kapiler-tubuh" onclick="selectOrgan('kapiler-tubuh')" transform="translate(230, 372)">
+                  <rect x="-78" y="-26" width="156" height="52" rx="18" fill="url(#capGrad)" stroke="#ffffff" stroke-width="3"/>
+                  <path d="M -55 -10 H 55 M -62 0 H 62 M -55 10 H 55" stroke="#ffffff" stroke-width="2" opacity="0.45" stroke-dasharray="6 4"/>
+                  <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="bold">🧬 KAPILER &amp; ORGAN TUBUH</text>
+                  <text x="0" y="12" text-anchor="middle" fill="#f1f5f9" font-family="Nunito, sans-serif" font-size="9.5" font-weight="700">(Otak, Hati, Ginjal, Otot)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- PANEL KANAN PETA -->
+          <div class="lg:col-span-6 flex flex-col gap-4">
+
+            <div id="organDetailCard" class="p-4 rounded-2xl border-2 border-teal-500/60 bg-teal-500/10 transition-all">
+              <span id="organRoleBadge" class="chip chip-teal">Klik organ pada diagram / tombol di bawah</span>
+              <h3 id="organTitle" class="font-fredoka text-lg sm:text-xl mt-2">❤️ Jantung &amp; Sistem Peredaran Darah Ganda</h3>
+              <p id="organDesc" class="text-xs sm:text-sm leading-relaxed muted mt-1.5">
+                Manusia memiliki <b>peredaran darah ganda</b> karena dalam satu kali peredaran lengkap, darah melewati jantung sebanyak <b>dua kali</b>. Klik salah satu organ atau ruang jantung di bawah ini untuk melihat tugas spesifiknya!
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <button onclick="selectOrgan('serambi-kanan')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-500 border border-indigo-500/40 hover:bg-indigo-500 hover:text-white transition cursor-pointer">Serambi Kanan</button>
+                <button onclick="selectOrgan('bilik-kanan')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-500 border border-indigo-500/40 hover:bg-indigo-500 hover:text-white transition cursor-pointer">Bilik Kanan</button>
+                <button onclick="selectOrgan('paru')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/40 hover:bg-rose-500 hover:text-white transition cursor-pointer">🫁 Paru-paru</button>
+                <button onclick="selectOrgan('serambi-kiri')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/40 hover:bg-rose-500 hover:text-white transition cursor-pointer">Serambi Kiri</button>
+                <button onclick="selectOrgan('bilik-kiri')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/40 hover:bg-rose-500 hover:text-white transition cursor-pointer">Bilik Kiri</button>
+                <button onclick="selectOrgan('aorta-arteri')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-600 border border-amber-500/40 hover:bg-amber-500 hover:text-slate-900 transition cursor-pointer">Aorta &amp; Arteri</button>
+                <button onclick="selectOrgan('kapiler-tubuh')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/15 text-purple-500 border border-purple-500/40 hover:bg-purple-500 hover:text-white transition cursor-pointer">🧬 Kapiler</button>
+                <button onclick="selectOrgan('vena')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/15 text-sky-500 border border-sky-500/40 hover:bg-sky-500 hover:text-white transition cursor-pointer">Pembuluh Vena</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div onclick="setCirculationFilter('kecil')" class="p-4 rounded-2xl border-2 cursor-pointer transition hover:scale-[1.01]" style="border-color: var(--line); background: rgba(77, 124, 255, 0.07);">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="text-xl">🫁</span>
+                  <h4 class="font-bold text-sm text-sky-500">Peredaran Darah Kecil</h4>
+                </div>
+                <p class="text-[11px] font-bold mb-2 px-2.5 py-1.5 rounded-xl bg-slate-900/85 text-white leading-relaxed">
+                  Bilik Kanan → Arteri Pulmonalis → Paru-paru → Vena Pulmonalis → Serambi Kiri
+                </p>
+                <p class="text-xs leading-relaxed muted"><b>Tujuan:</b> menukar CO₂ dengan O₂ di alveolus agar darah kembali segar.</p>
+              </div>
+
+              <div onclick="setCirculationFilter('besar')" class="p-4 rounded-2xl border-2 cursor-pointer transition hover:scale-[1.01]" style="border-color: var(--line); background: rgba(255, 77, 109, 0.07);">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="text-xl">🏃</span>
+                  <h4 class="font-bold text-sm text-rose-500">Peredaran Darah Besar</h4>
+                </div>
+                <p class="text-[11px] font-bold mb-2 px-2.5 py-1.5 rounded-xl bg-slate-900/85 text-white leading-relaxed">
+                  Bilik Kiri → Aorta → Arteri &amp; Kapiler Tubuh → Vena Kava → Serambi Kanan
+                </p>
+                <p class="text-xs leading-relaxed muted"><b>Tujuan:</b> mengantar O₂ dan nutrisi ke seluruh organ, lalu membawa pulang CO₂.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs leading-relaxed">
+              <strong class="text-amber-500">💡 Rahasia Fisika di Kapiler:</strong> Meskipun diameter <i>satu</i> kapiler sangat sempit, tubuh memiliki <b>jutaan kapiler</b> bercabang. Akibatnya <b>luas total penampang (A<sub>total</sub>)</b> kapiler jauh lebih besar daripada aorta. Sesuai <b>v = Q / A</b>, aliran darah melambat agar sel tubuh punya waktu menyerap oksigen!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3 : LAB EKSPERIMEN                                    -->
+    <!-- ========================================================= -->
+    <section id="tab-eksperimen" class="tab-panel hidden">
+      <div class="card p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-fredoka text-xl sm:text-2xl text-indigo-500">🔬 Laboratorium Aliran Darah</h2>
+            <p class="text-sm muted mt-0.5">Geser pengatur untuk melihat pasukan sel darah merah melesat di pembuluh!</p>
+          </div>
+          <div class="formula-strip" aria-live="polite">
+            <span>Q = <b id="dispQ" class="text-amber-400">120</b> cm³/s</span>
+            <span class="opacity-40">|</span>
+            <span>v₁ = <b id="dispV1" class="text-emerald-400">15.0</b> cm/s</span>
+            <span class="opacity-40">|</span>
+            <span>v₂ = <b id="dispV2" class="text-rose-400">40.0</b> cm/s</span>
+            <span class="opacity-40">|</span>
+            <span>rasio = <b id="dispRatio" class="text-sky-400">2.7</b>×</span>
+          </div>
+        </div>
+
+        <div id="canvasWrap" class="relative w-full rounded-2xl overflow-hidden border-2 border-rose-400/50 bg-[#2b0912] shadow-inner">
+          <canvas id="bloodCanvas" class="w-full h-[300px] sm:h-[360px] block" role="img" aria-label="Simulasi aliran sel darah merah pada pembuluh yang menyempit. Kecepatan sel meningkat saat luas penampang mengecil."></canvas>
+
+          <div class="absolute top-3 left-3 bg-amber-100/95 text-slate-900 px-3 py-1.5 rounded-xl border-2 border-amber-500 text-[11px] sm:text-sm font-bold shadow">
+            Area Luas (A₁) = Jalan Santai! 🐢
+          </div>
+          <div id="fastBadge" class="absolute bottom-3 right-3 bg-rose-100/95 text-rose-900 px-3 py-1.5 rounded-xl border-2 border-rose-500 text-[11px] sm:text-sm font-bold shadow">
+            Area Sempit (A₂) = Wuuush! 🚀
+          </div>
+          <div class="absolute bottom-3 left-3 bg-slate-900/70 text-white px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold">Q tetap • v berubah</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <div class="p-4 rounded-2xl border" style="border-color: var(--line); background: var(--surface-2);">
+            <div class="flex justify-between font-bold text-sm mb-2 gap-2">
+              <span>🔵 Luas Pembuluh Utama (A₁)</span>
+              <span class="text-sky-500 whitespace-nowrap"><span id="valA1">8.0</span> cm²</span>
+            </div>
+            <input type="range" id="sliderA1" min="6" max="12" step="0.5" value="8" class="w-full" oninput="updateSimulation()" aria-label="Luas pembuluh utama A1">
+            <p class="text-xs mt-1.5 muted">Makin besar A₁, aliran awal makin santai.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl border" style="border-color: var(--line); background: var(--surface-2);">
+            <div class="flex justify-between font-bold text-sm mb-2 gap-2">
+              <span>🔴 Luas Pembuluh Sempit (A₂)</span>
+              <span class="text-rose-500 whitespace-nowrap"><span id="valA2">3.0</span> cm²</span>
+            </div>
+            <input type="range" id="sliderA2" min="1.5" max="5" step="0.5" value="3" class="w-full" oninput="updateSimulation()" aria-label="Luas pembuluh sempit A2">
+            <p class="text-xs mt-1.5 muted">Kecilkan A₂ untuk melihat efek "wuuush!".</p>
+          </div>
+
+          <div class="p-4 rounded-2xl border" style="border-color: var(--line); background: var(--surface-2);">
+            <div class="flex justify-between font-bold text-sm mb-2 gap-2">
+              <span>💓 Kekuatan Pompa (Q)</span>
+              <span class="text-amber-500 whitespace-nowrap"><span id="valQ">120</span> cm³/s</span>
+            </div>
+            <input type="range" id="sliderQ" min="60" max="240" step="10" value="120" class="w-full" oninput="updateSimulation()" aria-label="Debit Q">
+            <p class="text-xs mt-1.5 muted">Simulasi saat istirahat vs saat berlari.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--line);">
+          <span class="text-xs font-extrabold uppercase tracking-wider muted">🧪 Coba skenario medis:</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyPreset(8, 3, 120)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/40 hover:bg-emerald-500 hover:text-white transition cursor-pointer">😌 Normal Istirahat</button>
+            <button onclick="applyPreset(8, 1.5, 130)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/40 hover:bg-rose-500 hover:text-white transition cursor-pointer">⚠️ Penyempitan Plak</button>
+            <button onclick="applyPreset(9, 4, 220)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 border border-amber-500/40 hover:bg-amber-500 hover:text-slate-900 transition cursor-pointer">🏃 Saat Olahraga</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4 : KUIS (3 SOAL)                                     -->
+    <!-- ========================================================= -->
+    <section id="tab-kuis" class="tab-panel hidden max-w-3xl mx-auto w-full">
+      <div class="card p-5 sm:p-8">
+        <div class="flex items-center justify-between mb-2 gap-2">
+          <span class="chip chip-amber">🏆 Tantangan Kuis Seru</span>
+          <span id="quizProgress" class="font-fredoka font-bold text-sm">Soal 1 dari 3</span>
+        </div>
+
+        <div class="h-2 rounded-full bg-slate-200/70 dark:bg-slate-700/70 overflow-hidden mb-5" style="background: var(--line);">
+          <div id="quizBar" class="h-2 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div id="quizContainer">
+          <h3 id="quizQuestion" class="font-fredoka text-lg sm:text-xl mb-5 leading-snug">Memuat pertanyaan...</h3>
+          <div id="quizOptions" class="flex flex-col gap-3"></div>
+
+          <div id="quizFeedback" class="hidden mt-5 p-4 rounded-2xl text-sm leading-relaxed border-2"></div>
+
+          <div class="mt-6 flex justify-end">
+            <button id="nextQuizBtn" onclick="nextQuestion()" class="hidden font-fredoka font-semibold px-6 py-2.5 rounded-2xl bg-emerald-500 text-white shadow-md hover:bg-emerald-600 transition cursor-pointer">
+              Soal Berikutnya →
+            </button>
+          </div>
+        </div>
+
+        <div id="quizResult" class="hidden text-center py-6">
+          <div class="text-5xl mb-3">🏆🧠🎉</div>
+          <h3 class="font-fredoka text-2xl sm:text-3xl mb-2">Petualangan Kuis Selesai!</h3>
+          <p class="text-sm mb-4 muted">Skor akhir kamu:</p>
+          <div class="score-ring"><span id="finalScore">0</span><small>/ 3</small></div>
+          <p class="text-base font-bold mt-4"><span id="finalPercent">0%</span> jawaban benar</p>
+          <p id="scoreMessage" class="text-sm font-semibold mb-6 muted max-w-md mx-auto"></p>
+          <button onclick="restartQuiz()" class="font-fredoka font-semibold px-6 py-3 rounded-2xl bg-sky-500 text-white shadow-lg hover:bg-sky-600 transition cursor-pointer">🔄 Mainkan Kuis Lagi</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGASI BAWAH -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pointer-events-none">
+    <div class="nav-shell max-w-3xl mx-auto pointer-events-auto">
+      <div class="grid grid-cols-4 gap-1.5">
+        <button id="nav-petualangan" onclick="switchTab('petualangan')" class="nav-btn active" role="tab" aria-selected="true" aria-label="Mulai Petualangan">
+          <span aria-hidden="true">❤️</span><span class="nav-label hidden sm:inline">Petualangan</span>
+        </button>
+        <button id="nav-peta" onclick="switchTab('peta')" class="nav-btn" role="tab" aria-selected="false" aria-label="Peta Peredaran Darah">
+          <span aria-hidden="true">🗺️</span><span class="nav-label hidden sm:inline">Peta</span>
+        </button>
+        <button id="nav-eksperimen" onclick="switchTab('eksperimen')" class="nav-btn" role="tab" aria-selected="false" aria-label="Coba Eksperimen">
+          <span aria-hidden="true">🔬</span><span class="nav-label hidden sm:inline">Eksperimen</span>
+        </button>
+        <button id="nav-kuis" onclick="switchTab('kuis')" class="nav-btn" role="tab" aria-selected="false" aria-label="Kuis Seru">
+          <span aria-hidden="true">🏆</span><span class="nav-label hidden sm:inline">Kuis</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    /* ==========================================================
+       1. TEMA TERANG / GELAP
+       ========================================================== */
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark-mode', dark);
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (icon) icon.textContent = dark ? '☀️' : '🌙';
+      if (label) label.textContent = dark ? 'Terang' : 'Gelap';
+      try { localStorage.setItem('hemo-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(!document.body.classList.contains('dark-mode'));
+    }
+
+    (function initTheme() {
+      let dark = false;
+      try {
+        const saved = localStorage.getItem('hemo-theme');
+        if (saved === 'dark') dark = true;
+        else if (saved === 'light') dark = false;
+        else if (window.matchMedia) dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {
+        if (window.matchMedia) dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      applyTheme(dark);
+    })();
+
+    /* ==========================================================
+       2. NAVIGASI TAB
+       ========================================================== */
+    const TAB_IDS = ['petualangan', 'peta', 'eksperimen', 'kuis'];
+
+    function switchTab(name) {
+      if (!TAB_IDS.includes(name)) return;
+
+      TAB_IDS.forEach(t => {
+        const section = document.getElementById('tab-' + t);
+        const btn = document.getElementById('nav-' + t);
+        const active = t === name;
+        if (section) section.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        }
+      });
+
+      if (name === 'eksperimen') {
+        window.setTimeout(() => { resizeCanvas(); startSimulation(); }, 70);
+      } else {
+        stopSimulation();
+      }
+
+      if (window.scrollY > 80) {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    }
+
+    /* ==========================================================
+       3. JANTUNG INTERAKTIF
+       ========================================================== */
+    let beatCount = 0;
+    let audioCtx = null;
+
+    function playPumpSound() {
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        audioCtx = audioCtx || new AudioCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(62, now + 0.16);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } catch (e) { /* audio opsional */ }
+    }
+
+    function pumpHeart() {
+      beatCount++;
+      const counter = document.getElementById('beatCount');
+      if (counter) counter.textContent = beatCount;
+      const feedback = document.getElementById('pumpFeedback');
+      if (feedback) {
+        feedback.innerHTML = '<span class="pump-bubble inline-block px-3 py-1 rounded-full bg-rose-500 text-white font-fredoka font-bold text-sm shadow">pump! 💓</span>';
+      }
+      playPumpSound();
+    }
+
+    /* ==========================================================
+       4. CERITA 3 BAB
+       ========================================================== */
+    const storyData = [
+      {
+        badge: 'BAB 1 DARI 3: BIOLOGI & FISIKA',
+        title: '1. Dari Jalan Raya Aorta Menuju Gang Sempit Kapiler',
+        text: 'Saat jantung memompa, darah mengalir melewati <b>Arteri/Aorta</b> yang berdiameter luas (<b>A₁</b>). Di sini pasukan sel darah merah berjalan santai (<b>v₁ lambat</b>). Namun saat masuk ke percabangan sempit seperti <b>Arteriol</b> (<b>A₂</b>), mereka harus bergerak lebih cepat (<b>v₂ cepat</b>) agar volume darah yang lewat tetap sama!'
+      },
+      {
+        badge: 'BAB 2 DARI 3: HUKUM KEKAL MASSA FLUIDA',
+        title: '2. Mengapa Harus Ngebut di Tempat Sempit?',
+        text: 'Bayangkan selang air yang ujungnya kamu pencet dengan jari. Air langsung menyemprot jauh lebih kencang! Dalam fisika, ini disebut <b>Asas Kontinuitas (Q₁ = Q₂)</b>. Karena pembuluh darah adalah saluran tertutup dan darah tidak bisa dimampatkan, penyempitan luas penampang otomatis menaikkan kecepatan aliran.'
+      },
+      {
+        badge: 'BAB 3 DARI 3: PENERAPAN DI TUBUH',
+        title: '3. Apa Jadinya Jika Pembuluh Menyempit (Plak)?',
+        text: 'Jika dinding pembuluh menyempit akibat penumpukan lemak/kolesterol, luas penampang (<b>A₂</b>) mengecil drastis. Akibatnya kecepatan aliran darah (<b>v₂</b>) melonjak tajam dan jantung harus bekerja ekstra keras. Menjaga pola makan sehat membantu aliran darah tetap lancar!'
+      }
+    ];
+
+    let currentStory = 0;
+
+    function setStoryStep(idx) {
+      currentStory = idx;
+      const item = storyData[idx];
+      const badge = document.getElementById('storyBadge');
+      const title = document.getElementById('storyTitle');
+      const text = document.getElementById('storyText');
+      if (badge) badge.textContent = item.badge;
+      if (title) title.textContent = item.title;
+      if (text) text.innerHTML = item.text;
+
+      document.querySelectorAll('.story-dot').forEach((dot, i) => {
+        dot.className = 'story-dot transition-all cursor-pointer ' + (i === idx ? 'w-6 h-3 rounded-full bg-teal-500' : 'w-3 h-3 rounded-full bg-slate-300');
+      });
+
+      const nextBtn = document.getElementById('nextStoryBtn');
+      if (!nextBtn) return;
+      if (idx === storyData.length - 1) {
+        nextBtn.textContent = 'Coba Eksperimen! 🔬';
+        nextBtn.onclick = () => switchTab('eksperimen');
+      } else {
+        nextBtn.textContent = 'Lanjut Cerita →';
+        nextBtn.onclick = nextStory;
+      }
+    }
+
+    function nextStory() {
+      if (currentStory < storyData.length - 1) setStoryStep(currentStory + 1);
+    }
+
+    function prevStory() {
+      if (currentStory > 0) setStoryStep(currentStory - 1);
+    }
+
+    /* ==========================================================
+       5. DATA ORGAN & FILTER JALUR
+       ========================================================== */
+    const organDetails = {
+      'serambi-kanan': {
+        badge: 'RUANG JANTUNG • AKHIR PEREDARAN BESAR',
+        title: '🔵 Serambi Kanan (Atrium Dexter)',
+        desc: 'Menerima darah kotor kaya karbon dioksida (CO₂) dari seluruh tubuh melalui Vena Kava Superior dan Vena Kava Inferior, lalu mengalirkannya ke Bilik Kanan.'
+      },
+      'bilik-kanan': {
+        badge: 'RUANG JANTUNG • AWAL PEREDARAN KECIL',
+        title: '🔵 Bilik Kanan (Ventrikel Dexter)',
+        desc: 'Memompa darah kaya CO₂ keluar dari jantung menuju paru-paru melalui Arteri Pulmonalis. Kontraksi bilik kanan memulai perjalanan Peredaran Darah Kecil!'
+      },
+      'paru': {
+        badge: 'ORGAN UTAMA • PEREDARAN KECIL',
+        title: '🫁 Paru-paru (Alveolus)',
+        desc: 'Pusat pertukaran gas! Di alveolus yang dikelilingi kapiler paru, darah melepaskan CO₂ untuk diembuskan dan mengikat O₂ baru sehingga darah berubah merah cerah.'
+      },
+      'serambi-kiri': {
+        badge: 'RUANG JANTUNG • AKHIR PEREDARAN KECIL',
+        title: '🔴 Serambi Kiri (Atrium Sinister)',
+        desc: 'Menerima darah bersih kaya oksigen (O₂) dari paru-paru melalui Vena Pulmonalis, lalu mengalirkannya melalui katup bikuspid menuju Bilik Kiri.'
+      },
+      'bilik-kiri': {
+        badge: 'RUANG JANTUNG • AWAL PEREDARAN BESAR',
+        title: '🔴 Bilik Kiri (Ventrikel Sinister)',
+        desc: 'Ruang jantung dengan dinding otot paling tebal dan kuat! Bilik kiri memompa darah kaya O₂ bertekanan tinggi ke seluruh tubuh melalui Aorta untuk memulai Peredaran Darah Besar.'
+      },
+      'aorta-arteri': {
+        badge: 'PEMBULUH NADI • PEREDARAN BESAR',
+        title: '🔴 Aorta & Pembuluh Arteri',
+        desc: 'Aorta adalah arteri terbesar yang keluar langsung dari Bilik Kiri. Dindingnya tebal dan elastis untuk menahan tekanan pompa jantung. Saat bercabang menjadi arteriol yang lebih sempit, berlaku Asas Kontinuitas (A₁·v₁ = A₂·v₂).'
+      },
+      'kapiler-tubuh': {
+        badge: 'PERTUKARAN ZAT • BIOLOGI & FISIKA',
+        title: '🧬 Kapiler & Organ Tubuh',
+        desc: 'Pembuluh mikroskopis berdinding sangat tipis tempat O₂ dan nutrisi diserap oleh otak, hati, ginjal, dan otot, sekaligus mengambil sisa CO₂. Karena jumlahnya jutaan, luas total penampangnya sangat besar sehingga aliran darah melambat optimal!'
+      },
+      'vena': {
+        badge: 'PEMBULUH BALIK • BESAR & KECIL',
+        title: '🔵 Pembuluh Vena',
+        desc: 'Membawa darah kembali menuju jantung dan dilengkapi katup agar darah tidak mengalir balik. Vena Pulmonalis membawa darah kaya O₂ dari paru-paru, sedangkan Vena Kava membawa darah kaya CO₂ dari seluruh tubuh.'
+      }
+    };
+
+    function selectOrgan(organKey) {
+      const data = organDetails[organKey];
+      if (!data) return;
+      document.getElementById('organRoleBadge').textContent = data.badge;
+      document.getElementById('organTitle').textContent = data.title;
+      document.getElementById('organDesc').textContent = data.desc;
+
+      document.querySelectorAll('[data-organ]').forEach(el => {
+        el.classList.toggle('organ-active', el.getAttribute('data-organ') === organKey);
+      });
+    }
+
+    function setCirculationFilter(mode) {
+      const jalurKecil = document.getElementById('svg-jalur-kecil');
+      const jalurBesar = document.getElementById('svg-jalur-besar');
+      const btnAll = document.getElementById('filter-all');
+      const btnKecil = document.getElementById('filter-kecil');
+      const btnBesar = document.getElementById('filter-besar');
+      const buttons = [btnAll, btnKecil, btnBesar];
+
+      buttons.forEach(btn => {
+        btn.className = 'px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer transition';
+        btn.style.borderColor = 'var(--line)';
+        btn.style.color = 'var(--text)';
+      });
+
+      const activate = (btn, colorClass) => {
+        btn.className = 'px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-white shadow cursor-pointer transition ' + colorClass;
+        btn.style.borderColor = 'transparent';
+        btn.style.color = '';
+      };
+
+      if (mode === 'kecil') {
+        jalurKecil.style.opacity = '1';
+        jalurBesar.style.opacity = '0.14';
+        activate(btnKecil, 'bg-sky-500');
+        selectOrgan('paru');
+      } else if (mode === 'besar') {
+        jalurKecil.style.opacity = '0.14';
+        jalurBesar.style.opacity = '1';
+        activate(btnBesar, 'bg-rose-500');
+        selectOrgan('bilik-kiri');
+      } else {
+        jalurKecil.style.opacity = '1';
+        jalurBesar.style.opacity = '1';
+        activate(btnAll, 'bg-teal-500');
+      }
+    }
+
+    /* ==========================================================
+       6. ANIMASI SEL DARAH DI VISUAL KONTINUITAS
+       ========================================================== */
+    const CONT_CY = 100;
+    const contCells = [];
+    let contLast = 0;
+
+    function continuityHalfHeight(x) {
+      const wide = 40, narrow = 22, t0 = 250, t1 = 392;
+      if (x <= t0) return wide;
+      if (x >= t1) return narrow;
+      const t = (x - t0) / (t1 - t0);
+      const smooth = t * t * (3 - 2 * t);
+      return wide + (narrow - wide) * smooth;
+    }
+
+    function rbcMarkup(helmet) {
+      const headgear = helmet
+        ? '<path d="M-13 -1.5 A13 13 0 0 1 13 -1.5 Z" fill="#ffd93d" stroke="#b45309" stroke-width="1.7"/><rect x="-14" y="-5" width="28" height="3.2" rx="1.6" fill="#ffd93d" stroke="#b45309" stroke-width="1"/>'
+        : '<path d="M-9.5 -6 Q0 -12 9.5 -6" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>';
+      return `
+        <g class="wind" opacity="0">
+          <line x1="-28" y1="-3" x2="-40" y2="-3" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="-26" y1="4" x2="-36" y2="4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <circle r="13" fill="#ff4d6d" stroke="#7f1d1d" stroke-width="2.3"/>
+        <circle cx="-3" cy="1.8" r="7" fill="#ff8fa3" opacity="0.75"/>
+        <circle cx="3.5" cy="0" r="2" fill="#1e293b"/>
+        <circle cx="9.5" cy="0" r="2" fill="#1e293b"/>
+        <path d="M4 6 Q6.5 8.5 9 6" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+        ${headgear}
+      `;
+    }
+
+    function initContinuity() {
+      const layer = document.getElementById('continuityCells');
+      if (!layer) return;
+      const offsets = [-0.72, 0, 0.72, -0.36, 0.36, -0.72, 0, 0.72, -0.36];
+      for (let i = 0; i < 9; i++) {
+        const g = document.createElementNS(svgNS, 'g');
+        g.innerHTML = rbcMarkup(i % 3 === 0);
+        layer.appendChild(g);
+        contCells.push({
+          el: g,
+          x: -20 + i * 72,
+          off: offsets[i % offsets.length],
+          phase: i * 1.3
+        });
+      }
+    }
+
+    function continuityLoop(ts) {
+      if (!contLast) contLast = ts;
+      let dt = (ts - contLast) / 1000;
+      contLast = ts;
+      if (dt > 0.05) dt = 0.05;
+      if (dt < 0) dt = 0;
+
+      const time = ts / 1000;
+      const motion = prefersReduced ? 0.3 : 1;
+
+      contCells.forEach(c => {
+        const hh = continuityHalfHeight(c.x);
+        const speed = 52 * (40 / hh) * motion;
+        c.x += speed * dt;
+        if (c.x > 672) c.x = -30 - Math.random() * 40;
+
+        const y = CONT_CY + c.off * (hh - 16) + Math.sin(time * 3 + c.phase) * 1.8;
+        c.el.setAttribute('transform', 'translate(' + c.x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+
+        const wind = c.el.querySelector('.wind');
+        if (wind) wind.setAttribute('opacity', speed > 74 ? '0.85' : '0');
+      });
+
+      requestAnimationFrame(continuityLoop);
+    }
+
+    /* ==========================================================
+       7. SIMULASI CANVAS LABORATORIUM
+       ========================================================== */
+    const canvas = document.getElementById('bloodCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+
+    let CW = 0, CH = 0, DPR = 1;
+    let A1 = 8, A2 = 3, Q = 120;
+    let simCells = [];
+    let simActive = false;
+    let simRAF = null;
+    let simLast = 0;
+    let simTime = 0;
+
+    function initSimCells() {
+      simCells = [];
+      for (let i = 0; i < 24; i++) {
+        simCells.push({
+          x: Math.random() * 900,
+          off: (Math.random() * 2 - 1) * 0.8,
+          helmet: i % 2 === 0,
+          phase: Math.random() * Math.PI * 2,
+          size: 10.5 + Math.random() * 2
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      if (!canvas || !ctx) return;
+      const wrap = canvas.parentElement;
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      CW = rect.width;
+      CH = rect.height;
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(CW * DPR);
+      canvas.height = Math.round(CH * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+
+    function areaAt(x) {
+      const t0 = CW * 0.38;
+      const t1 = CW * 0.56;
+      if (x <= t0) return A1;
+      if (x >= t1) return A2;
+      const t = (x - t0) / (t1 - t0);
+      const smooth = t * t * (3 - 2 * t);
+      return A1 + (A2 - A1) * smooth;
+    }
+
+    function radiusAt(x) {
+      const maxR = CH * 0.34;
+      return Math.max(12, (areaAt(x) / 12) * maxR);
+    }
+
+    function vesselPath(pad) {
+      const mid = CH / 2;
+      const step = Math.max(4, CW / 110);
+      ctx.beginPath();
+      for (let x = 0; x <= CW; x += step) {
+        const y = mid - radiusAt(x) - pad;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      for (let x = CW; x >= 0; x -= step) {
+        ctx.lineTo(x, mid + radiusAt(x) + pad);
+      }
+      ctx.closePath();
+    }
+
+    function drawSimCell(x, y, speed, helmet, phase) {
+      ctx.save();
+      ctx.translate(x, y + Math.sin(simTime * 4 + phase) * 1.4);
+
+      if (speed > 150) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-20, -4);
+        ctx.lineTo(-32, -4);
+        ctx.moveTo(-18, 4);
+        ctx.lineTo(-28, 4);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#ff4d6d';
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 11.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ff8fa3';
+      ctx.beginPath();
+      ctx.arc(-2.5, 1.5, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(3, 0, 1.8, 0, Math.PI * 2);
+      ctx.arc(8, 0, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      if (speed > 155) {
+        ctx.arc(5.5, 5, 2.1, 0, Math.PI * 2);
+      } else {
+        ctx.arc(5.5, 4.5, 2.4, 0.12 * Math.PI, 0.88 * Math.PI);
+      }
+      ctx.stroke();
+
+      if (helmet) {
+        ctx.fillStyle = '#ffd93d';
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, -1, 11, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffd93d';
+        ctx.fillRect(-12, -4, 24, 2.8);
+        ctx.strokeRect(-12, -4, 24, 2.8);
+      } else {
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, -2, 10, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawScene(dt) {
+      if (!ctx || CW < 10) return;
+      const mid = CH / 2;
+      ctx.clearRect(0, 0, CW, CH);
+
+      vesselPath(12);
+      ctx.fillStyle = '#6b1024';
+      ctx.fill();
+
+      vesselPath(0);
+      const grad = ctx.createLinearGradient(0, mid - 110, 0, mid + 110);
+      grad.addColorStop(0, '#ef4444');
+      grad.addColorStop(0.5, '#dc2626');
+      grad.addColorStop(1, '#991b1b');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const step = Math.max(4, CW / 110);
+      for (let x = 0; x <= CW; x += step) {
+        const y = mid - radiusAt(x) + 6;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.save();
+      ctx.setLineDash([18, 18]);
+      ctx.lineDashOffset = -simTime * 150;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, mid);
+      ctx.lineTo(CW, mid);
+      ctx.stroke();
+      ctx.restore();
+
+      simCells.forEach(c => {
+        const area = Math.max(areaAt(c.x), 0.5);
+        const vLocal = Q / area;
+        const speed = Math.min(360, Math.max(24, vLocal * 4.5));
+        c.x += speed * dt;
+        if (c.x > CW + 26) {
+          c.x = -26;
+          c.off = (Math.random() * 2 - 1) * 0.8;
+          c.helmet = Math.random() < 0.5;
+        }
+        const r = radiusAt(c.x);
+        const y = mid + c.off * Math.max(0, r - c.size - 3);
+        drawSimCell(c.x, y, speed, c.helmet, c.phase);
+      });
+    }
+
+    function simLoop(ts) {
+      if (!simActive) return;
+      if (!simLast) simLast = ts;
+      let dt = (ts - simLast) / 1000;
+      simLast = ts;
+      if (dt > 0.05) dt = 0.05;
+      if (dt < 0) dt = 0;
+      simTime += dt;
+      drawScene(dt);
+      simRAF = requestAnimationFrame(simLoop);
+    }
+
+    function startSimulation() {
+      if (!canvas || !ctx || simActive) return;
+      resizeCanvas();
+      if (CW < 10) return;
+      simActive = true;
+      simLast = 0;
+      simRAF = requestAnimationFrame(simLoop);
+    }
+
+    function stopSimulation() {
+      simActive = false;
+      if (simRAF) cancelAnimationFrame(simRAF);
+      simRAF = null;
+    }
+
+    function updateSimulation() {
+      const elA1 = document.getElementById('sliderA1');
+      const elA2 = document.getElementById('sliderA2');
+      const elQ = document.getElementById('sliderQ');
+      if (!elA1 || !elA2 || !elQ) return;
+
+      A1 = parseFloat(elA1.value);
+      A2 = parseFloat(elA2.value);
+      Q = parseFloat(elQ.value);
+
+      const v1 = Q / A1;
+      const v2 = Q / A2;
+      const ratio = v2 / v1;
+
+      document.getElementById('valA1').textContent = A1.toFixed(1);
+      document.getElementById('valA2').textContent = A2.toFixed(1);
+      document.getElementById('valQ').textContent = Q;
+      document.getElementById('dispQ').textContent = Q;
+      document.getElementById('dispV1').textContent = v1.toFixed(1);
+      document.getElementById('dispV2').textContent = v2.toFixed(1);
+      document.getElementById('dispRatio').textContent = ratio.toFixed(1);
+
+      const badge = document.getElementById('fastBadge');
+      if (badge) {
+        if (ratio >= 2.3) {
+          badge.innerHTML = 'Area Sempit (A₂) = WUUUSH! ' + ratio.toFixed(1) + '× lebih cepat 🚀';
+        } else if (ratio >= 1.5) {
+          badge.innerHTML = 'Area Sempit (A₂) = ' + ratio.toFixed(1) + '× lebih cepat ⚡';
+        } else {
+          badge.innerHTML = 'Area Sempit (A₂) = sedikit lebih cepat (' + ratio.toFixed(1) + '×)';
+        }
+      }
+    }
+
+    function applyPreset(a1, a2, q) {
+      document.getElementById('sliderA1').value = a1;
+      document.getElementById('sliderA2').value = a2;
+      document.getElementById('sliderQ').value = q;
+      updateSimulation();
+    }
+
+    window.addEventListener('resize', () => {
+      const exp = document.getElementById('tab-eksperimen');
+      if (exp && !exp.classList.contains('hidden')) {
+        resizeCanvas();
+      }
+    });
+
+    /* ==========================================================
+       8. KUIS — TEPAT 3 SOAL
+       ========================================================== */
+    const quizQuestions = [
+      {
+        q: 'Manakah urutan jalur Peredaran Darah Kecil (Pulmonalis) yang paling tepat?',
+        options: [
+          'Bilik Kiri → Aorta → Seluruh Tubuh → Vena Kava → Serambi Kanan',
+          'Bilik Kanan → Arteri Pulmonalis → Paru-paru → Vena Pulmonalis → Serambi Kiri',
+          'Serambi Kanan → Vena Pulmonalis → Paru-paru → Arteri Pulmonalis → Bilik Kiri',
+          'Bilik Kanan → Aorta → Paru-paru → Vena Kava → Serambi Kiri'
+        ],
+        correct: 1,
+        explanation: 'Peredaran darah kecil dimulai dari Bilik Kanan yang memompa darah kaya CO₂ ke paru-paru lewat Arteri Pulmonalis, lalu darah kaya O₂ kembali ke Serambi Kiri lewat Vena Pulmonalis.'
+      },
+      {
+        q: 'Debit aliran darah di sebuah pembuluh adalah 100 cm³/s. Jika luas penampang pembuluh 5 cm², berapakah kecepatan aliran darahnya?',
+        options: [
+          '500 cm/s',
+          '20 cm/s',
+          '95 cm/s',
+          '0,05 cm/s'
+        ],
+        correct: 1,
+        explanation: 'Gunakan Q = A × v, maka v = Q / A = 100 cm³/s ÷ 5 cm² = 20 cm/s. Semakin kecil luas penampang, semakin besar kecepatan alirannya.'
+      },
+      {
+        q: 'Mengapa aliran darah justru melambat saat melewati jaringan kapiler, padahal diameter satu kapiler sangat kecil?',
+        options: [
+          'Karena jantung berhenti berdetak sementara',
+          'Karena luas total penampang gabungan jutaan kapiler jauh lebih besar daripada aorta',
+          'Karena darah kehilangan seluruh oksigennya',
+          'Karena pembuluh kapiler tidak memiliki dinding'
+        ],
+        correct: 1,
+        explanation: 'Meskipun satu kapiler sangat kecil, jumlahnya jutaan sehingga luas penampang totalnya (A_total) sangat luas. Sesuai v = Q / A, aliran melambat agar pertukaran O₂ dan nutrisi berlangsung optimal!'
+      }
+    ];
+
+    let currentQIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      answered = false;
+      const qData = quizQuestions[currentQIdx];
+      const progress = document.getElementById('quizProgress');
+      const bar = document.getElementById('quizBar');
+      if (progress) progress.textContent = 'Soal ' + (currentQIdx + 1) + ' dari ' + quizQuestions.length;
+      if (bar) bar.style.width = ((currentQIdx / quizQuestions.length) * 100) + '%';
+
+      const question = document.getElementById('quizQuestion');
+      if (question) question.textContent = qData.q;
+
+      const optionsDiv = document.getElementById('quizOptions');
+      optionsDiv.innerHTML = '';
+      const letters = 'ABCD';
+
+      qData.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option';
+        btn.innerHTML = '<span class="option-letter">' + letters[idx] + '</span><span>' + opt + '</span>';
+        btn.onclick = () => selectAnswer(idx, btn);
+        optionsDiv.appendChild(btn);
+      });
+
+      const feedback = document.getElementById('quizFeedback');
+      feedback.classList.add('hidden');
+      feedback.className = 'hidden mt-5 p-4 rounded-2xl text-sm leading-relaxed border-2';
+
+      const nextBtn = document.getElementById('nextQuizBtn');
+      nextBtn.classList.add('hidden');
+    }
+
+    function selectAnswer(selectedIdx, btnElement) {
+      if (answered) return;
+      answered = true;
+
+      const qData = quizQuestions[currentQIdx];
+      const allBtns = Array.from(document.getElementById('quizOptions').children);
+      const feedbackBox = document.getElementById('quizFeedback');
+
+      allBtns.forEach(btn => { btn.disabled = true; });
+
+      if (selectedIdx === qData.correct) {
+        score += 1;
+        btnElement.style.background = 'rgba(0, 184, 148, 0.16)';
+        btnElement.style.borderColor = '#00b894';
+        const letter = btnElement.querySelector('.option-letter');
+        if (letter) letter.style.background = '#00b894';
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl text-sm leading-relaxed border-2 border-emerald-500 bg-emerald-500/10';
+        feedbackBox.innerHTML = '<strong>🎉 Jawaban Tepat!</strong> ' + qData.explanation;
+      } else {
+        btnElement.style.background = 'rgba(244, 63, 94, 0.14)';
+        btnElement.style.borderColor = '#f43f5e';
+        const wrongLetter = btnElement.querySelector('.option-letter');
+        if (wrongLetter) wrongLetter.style.background = '#f43f5e';
+
+        const correctBtn = allBtns[qData.correct];
+        correctBtn.style.background = 'rgba(0, 184, 148, 0.16)';
+        correctBtn.style.borderColor = '#00b894';
+        const correctLetter = correctBtn.querySelector('.option-letter');
+        if (correctLetter) correctLetter.style.background = '#00b894';
+
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl text-sm leading-relaxed border-2 border-rose-500 bg-rose-500/10';
+        feedbackBox.innerHTML = '<strong>💡 Kurang Tepat!</strong> ' + qData.explanation;
+      }
+
+      const bar = document.getElementById('quizBar');
+      if (bar) bar.style.width = (((currentQIdx + 1) / quizQuestions.length) * 100) + '%';
+
+      const nextBtn = document.getElementById('nextQuizBtn');
+      nextBtn.textContent = currentQIdx === quizQuestions.length - 1 ? 'Lihat Skor Akhir 🏆' : 'Soal Berikutnya →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQIdx++;
+      if (currentQIdx < quizQuestions.length) {
+        loadQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const total = quizQuestions.length;
+      const percent = Math.round((score / total) * 100);
+
+      document.getElementById('quizContainer').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('finalPercent').textContent = percent + '%';
+
+      const bar = document.getElementById('quizBar');
+      if (bar) bar.style.width = '100%';
+
+      let msg = 'Semangat! Coba jelajahi Peta Peredaran Darah dan Lab Eksperimen agar makin paham.';
+      if (score === total) msg = 'Sempurna! Kamu menguasai peredaran darah kecil, besar, dan Asas Kontinuitas!';
+      else if (score === 2) msg = 'Hebat! Tinggal satu langkah lagi untuk menguasai semuanya.';
+      document.getElementById('scoreMessage').textContent = msg;
+    }
+
+    function restartQuiz() {
+      currentQIdx = 0;
+      score = 0;
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizContainer').classList.remove('hidden');
+      loadQuestion();
+    }
+
+    /* ==========================================================
+       9. INISIALISASI
+       ========================================================== */
+    window.addEventListener('load', () => {
+      initContinuity();
+      requestAnimationFrame(continuityLoop);
+      initSimCells();
+      updateSimulation();
+      setStoryStep(0);
+      loadQuestion();
+    });
+  </script>
+</body>
+</html>
